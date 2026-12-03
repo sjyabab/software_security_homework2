@@ -43,8 +43,11 @@ __attribute__((naked, used)) void vulnerable(void) {
         "ret;\n");
 }
 
-__attribute__((noreturn, noinline, used)) void finish(void) {
-    _exit(0);
+__attribute__((naked, used, noreturn)) void finish(void) {
+    __asm__(
+        "mov $60, %eax\n"
+        "xor %edi, %edi\n"
+        "syscall\n");
 }
 
 int main(void) {
